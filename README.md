@@ -1,17 +1,22 @@
 # HologramsPlus
 
-[Русский](README.ru.md) · [Download 1.0.0](https://github.com/Kastient/HologramsPlus/releases/tag/v1.0.0)
+[Русский](README.ru.md) · [Download plugin 1.0.0](https://github.com/Kastient/HologramsPlus/releases/download/v1.0.0/HologramsPlus-1.0.0.jar) · [Download resource pack](https://github.com/Kastient/HologramsPlus/releases/download/v1.0.0/HologramsPlus.mcpack)
 
-Create wall signs, floating text and a balance leaderboard on Lumi or Nukkit-MOT. Each hologram has its own YAML file. Text supports `&a` colors, `&#FFAA00` and gradients.
+Create wall signs and floating text on Lumi and Nukkit-MOT. Keep a sign fixed or have it turn to face each player. The balance leaderboard shows each viewer their own rank and balance.
+
+![A table with translucent columns on the left and a purple balance leaderboard without a background on the right](docs/images/holograms.png)
+
+*The kills table on the left illustrates a layout from a test build. Version 1.0.0 includes only the EconomyAPI balance leaderboard.*
 
 ## Install
 
 1. Use Java 21. Put `HologramsPlus-1.0.0.jar` in `plugins/`.
-2. For translucent backgrounds, put `HologramsPlus.mcpack` in `resource_packs/` and accept the pack in Bedrock. Install EconomyAPI for balance data.
-3. Restart the server. As an in-game operator, run `/holo create welcome` where you want the center of the sign. Step back to see it.
-4. Edit `plugins/HologramsPlus/holograms/welcome.yml`. Saving updates the display automatically. To apply changes manually, set `auto-reload: false` in `config.yml` and use `/holo reload`.
+2. **For translucent backgrounds, download [HologramsPlus.mcpack](https://github.com/Kastient/HologramsPlus/releases/download/v1.0.0/HologramsPlus.mcpack) separately** and put it in `resource_packs/`. Text, HEX colors and gradients work without the pack.
+3. Install EconomyAPI for balance data. Restart the server and accept the resource pack when you join.
 
-Replace the `lines` section, for example
+## Your first hologram
+
+As an in-game operator, run `/holo create welcome` where you want the center of the sign. Step back a few blocks. In `plugins/HologramsPlus/holograms/welcome.yml`, replace the `lines` section.
 
 ```yaml
 lines:
@@ -19,11 +24,43 @@ lines:
   - '&fYour balance  &#FFD572%player_balance_short%'
 ```
 
-Use `rotation: fixed` with `yaw` and `pitch` in degrees, `horizontal` to turn towards each viewer, or `full` to follow their height too.
+Each hologram has its own YAML file. Saving updates the display automatically. To apply changes manually, set `auto-reload: false` in `config.yml` and use `/holo reload`.
+
+## Rotation and size
+
+| `rotation` | How the sign moves |
+| --- | --- |
+| `fixed` | Keeps the angles you set. Use this for wall signs. |
+| `horizontal` | Turns toward each viewer and stays upright even when they fly above it. |
+| `full` | Turns and tilts toward each viewer at eye level. |
+
+Edit the existing settings in the same file. Only `fixed` uses `yaw` and `pitch`.
+
+```yaml
+rotation: fixed
+yaw: 90            # Turn in degrees
+pitch: 0           # Tilt in degrees
+scale: 1.0         # Text size multiplier
+view-distance: 32  # Visible range in blocks
+line-spacing: 1.35 # Space between lines
+shadow: true       # Text shadow
+```
+
+For a straight wall, try 0°, 90°, 180° or 270° for `yaw`. If the sign faces the wall, add 180°. Run `/holo move welcome` to bring the sign to you. Adjust `x`, `y` and `z` to position its center precisely.
 
 ## Balance leaderboard
 
-Run `/holo move balance`, then set the top-level `enabled: true` in [balance.yml](src/main/resources/holograms/balance.yml). It starts disabled. The last row shows each viewer their rank and balance. Change `header-opacity` and `body-opacity` to adjust the panels. `no-background: [1, 2]` leaves the title and subtitle clear.
+Stand where you want the table and run `/holo move balance`. Open `plugins/HologramsPlus/holograms/balance.yml` and set the top-level `enabled: true`. The [top 10 example](src/main/resources/holograms/balance.yml) starts disabled.
+
+Under `background`, set `enabled: true` and choose a `mode`. Use `columns` for continuous columns, `lines` for separate rows or `full` for one panel. For the column layout, adjust opacity in the same file.
+
+| Setting | Default | Controls |
+| --- | --- | --- |
+| `table.header-opacity` | 60% | Column headings |
+| `table.body-opacity` | 35% | Top 10 rows and the viewer’s own row |
+| `background.opacity` | 100% | Overall opacity. Set it to `50` to halve both values. |
+
+Lower values let more of the wall show through. Use `no-background: [1, 2]` to leave the first two lines clear. To skip a single cell, put `<no-bg>` before its text.
 
 [All six placeholders](src/main/resources/placeholders.txt) use EconomyAPI. Replace the final number in `%bal_top_name_1%` and `%bal_top_short_1%` with the rank you want. Amounts already include the currency symbol.
 
