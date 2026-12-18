@@ -59,28 +59,11 @@ Choose one of these ready-to-use files.
 | [red-table.yml](docs/examples/en/red-table.yml) | The layout on the left with English headings. Names, scores and the footer are static. Version 1.0.0 does not track kills. [Use the original Russian labels](docs/examples/ru/red-table.yml) to match the screenshot exactly. |
 | [red-balance.yml](docs/examples/en/red-balance.yml) | The same red table with live EconomyAPI data. Each viewer sees their own rank and balance in the footer. |
 
-1. Open the file above, click **Download raw file** and save it in `plugins/HologramsPlus/holograms/`. Run `/holo reload`. The file already defines the hologram ID, so skip `/holo create`.
+1. Create `plugins/HologramsPlus/holograms/red-table.yml` and paste the complete example below. For live balances, download `red-balance.yml` from the table above into the same folder instead. Run `/holo reload`. The file already defines the hologram ID, so skip `/holo create`.
 2. Stand where you want the center of the table. Run `/holo move red-table` or `/holo move red-balance` to match the file you chose.
 3. Change the first `enabled: false` to `enabled: true`. The move command sets the angle, so set `yaw: 90` and `pitch: 0` after moving to match the screenshot’s orientation. Adjust `yaw` for your wall and save. Run `/holo reload` again if automatic reload is disabled.
 
-### How the layout works
-
-`columns: [24, 102, 122]` sets the minimum column widths in pixels. The rank and name are centered, and the score is left-aligned. Set `gap: 2` for a two-pixel gap and `title-scale: 2` to double the title size. Use `no-background: [1, 2]` to leave the first two lines clear.
-
-For the look in the screenshot, use `mode: columns`, `color: '#000000'`, `opacity: 100` and `corners: square` under `background`. Under `table`, set `header-opacity: 60` and `body-opacity: 35` for a darker header and lighter rows. The wood behind the text is an in-game wall.
-
-```yaml
-lines:
-  - '&#EA353BTop Kills'
-  - '&#A8A4A4All time'
-  - '&#F4F4F4# | &#F4F4F4Player | &#F4F4F4Kills'
-  - '&#E33A41#1 | &#DE343ASnowDrift | &#FF747B☠ 65'
-```
-
-Each `|` separates two cells. The first line with separators becomes the header. A blank line `- ''` separates the footer from the rankings. To make your own table, change the text and numbers inside the quotes. Keep two separators in each three-cell row.
-
-<details>
-<summary>Show the full red-table.yml with all ten ranks and the footer</summary>
+### Complete red-table.yml
 
 ```yaml
 # Static sample from the screenshot. This table does not track kills.
@@ -136,7 +119,31 @@ lines:
   - '&#E33A41#9 | &#FAFAFAKAST1ENT | &#FF747B☠ 2'
 ```
 
-</details>
+### How the layout works
+
+`columns: [24, 102, 122]` sets the minimum column widths in pixels. The rank and name are centered, and the score is left-aligned. Set `gap: 2` for a two-pixel gap and `title-scale: 2` to double the title size. Use `no-background: [1, 2]` to leave the first two lines clear.
+
+For the look in the screenshot, use `mode: columns`, `color: '#000000'`, `opacity: 100` and `corners: square` under `background`. Under `table`, set `header-opacity: 60` and `body-opacity: 35` for a darker header and lighter rows. The wood behind the text is an in-game wall.
+
+Each item under `lines` is one row. Two `|` separators split a row into rank, name and score. The first row with separators becomes the header. The blank line `- ''` leaves a gap before the footer.
+
+### Hide backgrounds while keeping the text
+
+**An entire row.** Count items under `lines` from 1, including blank rows. The title and subtitle are 1 and 2, the header is 3, first place is 4, the blank row is 14 and the footer is 15. To clear the first-place row as well, replace the existing `no-background` setting.
+
+```yaml
+no-background: [1, 2, 4]
+```
+
+To clear the title, subtitle and footer instead, use `no-background: [1, 2, 15]`.
+
+**Just one name.** Restore `no-background: [1, 2]` and replace the first-place row. Put `<no-bg>` at the start of the cell before the color code. The rank and score keep their backgrounds.
+
+```yaml
+  - '&#E33A41#1 | <no-bg>&#DE343ASnowDrift | &#FF747B☠ 65'
+```
+
+**The whole table.** Set `enabled: false` under `background`. Keep the top-level `enabled: true` so the hologram stays visible.
 
 ## Balance leaderboard
 
@@ -150,7 +157,7 @@ Under `background`, set `enabled: true` and choose a `mode`. Use `columns` for c
 | `table.body-opacity` | 35% | Top 10 rows and the viewer’s own row |
 | `background.opacity` | 100% | Overall opacity. Set it to `50` to halve both values. |
 
-Lower values let more of the wall show through. To skip a single cell, put `<no-bg>` before its text.
+Lower values let more of the wall show through.
 
 [All six placeholders](src/main/resources/placeholders.txt) use EconomyAPI. Replace the final number in `%bal_top_name_1%` and `%bal_top_short_1%` with the rank you want. Amounts already include the currency symbol.
 
