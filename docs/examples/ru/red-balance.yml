@@ -1,0 +1,51 @@
+# Баланс и место каждого игрока берутся из EconomyAPI.
+# Для полупрозрачного фона нужен HologramsPlus.mcpack.
+# Выполни /holo move red-balance, затем поставь enabled: true в начале файла.
+id: 'red-balance'
+enabled: false
+world: 'world'
+x: 0
+y: 80
+z: 0
+rotation: fixed
+yaw: 90.0
+pitch: 0.0
+scale: 0.75
+view-distance: 32
+line-spacing: 1.35
+shadow: true
+
+background:
+  enabled: true
+  mode: columns
+  color: '#000000'
+  opacity: 100
+  corners: square
+
+no-background: [1, 2]
+columns: [24, 102, 122]
+table:
+  align: [center, center, left]
+  gap: 2
+  title-scale: 2
+  header: true
+  header-opacity: 60
+  body-opacity: 35
+  padding: 0
+
+lines:
+  - '&#EA353BТоп по балансу'
+  - '&#A8A4A4Все игроки'
+  - '&#F4F4F4№ | &#F4F4F4Ник | &#F4F4F4Баланс'
+  - '&#E33A41#1 | &#DE343A%bal_top_name_1% | &#FF747B%bal_top_short_1%'
+  - '&#E33A41#2 | &#DE343A%bal_top_name_2% | &#FF747B%bal_top_short_2%'
+  - '&#E33A41#3 | &#DE343A%bal_top_name_3% | &#FF747B%bal_top_short_3%'
+  - '&#E33A41#4 | &#DE343A%bal_top_name_4% | &#FF747B%bal_top_short_4%'
+  - '&#E33A41#5 | &#DE343A%bal_top_name_5% | &#FF747B%bal_top_short_5%'
+  - '&#E33A41#6 | &#DE343A%bal_top_name_6% | &#FF747B%bal_top_short_6%'
+  - '&#E33A41#7 | &#DE343A%bal_top_name_7% | &#FF747B%bal_top_short_7%'
+  - '&#E33A41#8 | &#DE343A%bal_top_name_8% | &#FF747B%bal_top_short_8%'
+  - '&#E33A41#9 | &#DE343A%bal_top_name_9% | &#FF747B%bal_top_short_9%'
+  - '&#E33A41#10 | &#DE343A%bal_top_name_10% | &#FF747B%bal_top_short_10%'
+  - ''
+  - '&#E33A41#%player_bal_rank% | &#FAFAFAВы | &#FF747B%player_balance_short%'

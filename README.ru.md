@@ -2,11 +2,11 @@
 
 [English](README.md) · [Скачать плагин 1.0.0](https://github.com/Kastient/HologramsPlus/releases/download/v1.0.0/HologramsPlus-1.0.0.jar) · [Скачать ресурспак](https://github.com/Kastient/HologramsPlus/releases/download/v1.0.0/HologramsPlus.mcpack)
 
-Голограммы для Lumi и Nukkit-MOT. Закрепи надпись на стене или настрой её так, чтобы она поворачивалась к каждому игроку. В топе баланса каждый видит своё место и сумму на счёте.
+Создавай надписи и таблицы для Lumi и Nukkit-MOT. В каждой таблице можно задать ширину колонок, выравнивание текста, цвет и прозрачность фона. Закрепи её на стене или настрой поворот к каждому игроку.
 
 ![Слева таблица с полупрозрачными колонками, справа фиолетовый топ по балансу без фона](docs/images/holograms.png)
 
-*Слева показан пример оформления таблицы убийств из тестовой версии. В 1.0.0 встроен только рейтинг по балансу EconomyAPI.*
+[Повторить красную таблицу слева](#красная-таблица-как-на-скриншоте) · [Скачать YAML](https://raw.githubusercontent.com/Kastient/HologramsPlus/main/docs/examples/ru/red-table.yml) · [Скачать ресурспак для фона](https://github.com/Kastient/HologramsPlus/releases/download/v1.0.0/HologramsPlus.mcpack)
 
 ## Установка
 
@@ -48,6 +48,96 @@ shadow: true       # Тень текста
 
 Для ровной стены выбери `yaw` 0°, 90°, 180° или 270°. Если текст смотрит в стену, прибавь 180°. Чтобы перенести надпись к себе, введи `/holo move welcome`. Точное положение центра задают `x`, `y` и `z`.
 
+## Красная таблица как на скриншоте
+
+**Для полупрозрачных колонок нужен [HologramsPlus.mcpack](https://github.com/Kastient/HologramsPlus/releases/download/v1.0.0/HologramsPlus.mcpack).** Скачай его отдельно, положи в `resource_packs/` на сервере, перезапусти сервер и прими пак при входе.
+
+Выбери один из двух готовых файлов.
+
+| Файл | Что увидят игроки |
+| --- | --- |
+| [red-table.yml](docs/examples/ru/red-table.yml) | Красную таблицу, как слева на скриншоте. Ники, результаты и нижняя строка заданы вручную. Версия 1.0.0 не считает убийства. |
+| [red-balance.yml](docs/examples/ru/red-balance.yml) | Такое же оформление с данными EconomyAPI. Внизу каждый видит своё место и баланс. |
+
+1. Открой файл по ссылке, нажми **Download raw file** и сохрани его в `plugins/HologramsPlus/holograms/`. Выполни `/holo reload`. Файл уже содержит ID, поэтому создавать голограмму командой не нужно.
+2. Встань там, где должен быть центр таблицы. Введи `/holo move red-table` или `/holo move red-balance` в зависимости от файла.
+3. В начале файла замени `enabled: false` на `enabled: true`. Команда `move` меняет угол, поэтому для ориентации со скрина после переноса поставь `yaw: 90` и `pitch: 0`. Для другой стены подбери свой `yaw`. Сохрани файл. Если автозагрузка выключена, повтори `/holo reload`.
+
+### Как устроена таблица
+
+`columns: [24, 102, 122]` задаёт минимальную ширину колонок в пикселях. Место и ник стоят по центру, результат прижат к левому краю. За расстояние между колонками отвечает `gap: 2`, за двойной размер заголовка — `title-scale: 2`. Параметр `no-background: [1, 2]` убирает фон у двух верхних строк.
+
+Для эффекта со скриншота в разделе `background` оставь `mode: columns`, `color: '#000000'`, `opacity: 100` и `corners: square`. В разделе `table` задай `header-opacity: 60` и `body-opacity: 35`. Фон шапки будет темнее фона строк. Дерево за текстом — стена в игре.
+
+```yaml
+lines:
+  - '&#EA353BТоп по убийствам'
+  - '&#A8A4A4За всё время'
+  - '&#F4F4F4№ | &#F4F4F4Ник | &#F4F4F4Убийство'
+  - '&#E33A41#1 | &#DE343ASnowDrift | &#FF747B☠ 65'
+```
+
+Каждый `|` отделяет одну ячейку от другой. Первая строка с разделителями становится шапкой. Пустая строка `- ''` отделяет нижнюю строку от топа. Чтобы собрать свою таблицу, замени текст и числа внутри кавычек, сохранив по два разделителя в каждой строке с тремя ячейками.
+
+<details>
+<summary>Показать весь red-table.yml с десятью местами и нижней строкой</summary>
+
+```yaml
+# Данные со скриншота заданы вручную. Убийства не подсчитываются.
+# Для полупрозрачного фона нужен HologramsPlus.mcpack.
+# Выполни /holo move red-table, затем поставь enabled: true в начале файла.
+id: 'red-table'
+enabled: false
+world: 'world'
+x: 0
+y: 80
+z: 0
+rotation: fixed
+yaw: 90.0
+pitch: 0.0
+scale: 0.75
+view-distance: 32
+line-spacing: 1.35
+shadow: true
+
+background:
+  enabled: true
+  mode: columns
+  color: '#000000'
+  opacity: 100
+  corners: square
+
+no-background: [1, 2]
+columns: [24, 102, 122]
+table:
+  align: [center, center, left]
+  gap: 2
+  title-scale: 2
+  header: true
+  header-opacity: 60
+  body-opacity: 35
+  padding: 0
+
+lines:
+  - '&#EA353BТоп по убийствам'
+  - '&#A8A4A4За всё время'
+  - '&#F4F4F4№ | &#F4F4F4Ник | &#F4F4F4Убийство'
+  - '&#E33A41#1 | &#DE343ASnowDrift | &#FF747B☠ 65'
+  - '&#E33A41#2 | &#DE343AJunoLite | &#FF747B☠ 62'
+  - '&#E33A41#3 | &#DE343AWindrush | &#FF747B☠ 58'
+  - '&#E33A41#4 | &#DE343AKirimo | &#FF747B☠ 41'
+  - '&#E33A41#5 | &#DE343AFrostVale | &#FF747B☠ 21'
+  - '&#E33A41#6 | &#DE343AMistByte | &#FF747B☠ 18'
+  - '&#E33A41#7 | &#DE343ALunarTide | &#FF747B☠ 14'
+  - '&#E33A41#8 | &#DE343ALumaSky | &#FF747B☠ 4'
+  - '&#E33A41#9 | &#DE343AKAST1ENT | &#FF747B☠ 2'
+  - '&#E33A41#10 | &#DE343AMiraSolo | &#FF747B☠ 1'
+  - ''
+  - '&#E33A41#9 | &#FAFAFAKAST1ENT | &#FF747B☠ 2'
+```
+
+</details>
+
 ## Топ по балансу
 
 Встань на место таблицы и введи `/holo move balance`. Открой `plugins/HologramsPlus/holograms/balance.yml` и поставь `enabled: true` в начале файла. По умолчанию [пример на 10 мест](src/main/resources/holograms/balance.yml) выключен.
@@ -60,7 +150,7 @@ shadow: true       # Тень текста
 | `table.body-opacity` | 35% | Фон мест с 1-го по 10-е и личной строки |
 | `background.opacity` | 100% | Общая непрозрачность. Значение `50` уменьшает оба показателя вдвое. |
 
-Чем ниже значение, тем лучше видна стена. Параметр `no-background: [1, 2]` убирает фон у первых двух строк. Чтобы убрать фон у одной ячейки, поставь `<no-bg>` перед её текстом.
+Чем ниже значение, тем лучше видна стена. Чтобы убрать фон у одной ячейки, поставь `<no-bg>` перед её текстом.
 
 [Все шесть плейсхолдеров](src/main/resources/placeholders.txt) берут данные из EconomyAPI. В `%bal_top_name_1%` и `%bal_top_short_1%` замени цифру на нужное место. Знак валюты уже входит в сумму.
 

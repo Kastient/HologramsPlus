@@ -1,0 +1,51 @@
+# Static sample from the screenshot. This table does not track kills.
+# Translucent backgrounds require HologramsPlus.mcpack.
+# Run /holo move red-table, then set the first enabled below to true.
+id: 'red-table'
+enabled: false
+world: 'world'
+x: 0
+y: 80
+z: 0
+rotation: fixed
+yaw: 90.0
+pitch: 0.0
+scale: 0.75
+view-distance: 32
+line-spacing: 1.35
+shadow: true
+
+background:
+  enabled: true
+  mode: columns
+  color: '#000000'
+  opacity: 100
+  corners: square
+
+no-background: [1, 2]
+columns: [24, 102, 122]
+table:
+  align: [center, center, left]
+  gap: 2
+  title-scale: 2
+  header: true
+  header-opacity: 60
+  body-opacity: 35
+  padding: 0
+
+lines:
+  - '&#EA353BTop Kills'
+  - '&#A8A4A4All time'
+  - '&#F4F4F4# | &#F4F4F4Player | &#F4F4F4Kills'
+  - '&#E33A41#1 | &#DE343ASnowDrift | &#FF747B☠ 65'
+  - '&#E33A41#2 | &#DE343AJunoLite | &#FF747B☠ 62'
+  - '&#E33A41#3 | &#DE343AWindrush | &#FF747B☠ 58'
+  - '&#E33A41#4 | &#DE343AKirimo | &#FF747B☠ 41'
+  - '&#E33A41#5 | &#DE343AFrostVale | &#FF747B☠ 21'
+  - '&#E33A41#6 | &#DE343AMistByte | &#FF747B☠ 18'
+  - '&#E33A41#7 | &#DE343ALunarTide | &#FF747B☠ 14'
+  - '&#E33A41#8 | &#DE343ALumaSky | &#FF747B☠ 4'
+  - '&#E33A41#9 | &#DE343AKAST1ENT | &#FF747B☠ 2'
+  - '&#E33A41#10 | &#DE343AMiraSolo | &#FF747B☠ 1'
+  - ''
+  - '&#E33A41#9 | &#FAFAFAKAST1ENT | &#FF747B☠ 2'
