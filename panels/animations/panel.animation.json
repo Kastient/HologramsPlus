@@ -1,0 +1,48 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.hologramsplus.resize": {
+      "loop": true,
+      "bones": {
+        "hp_mount": {
+          "rotation": [
+            "90.0 - math.floor(query.variant / 256.0) / 100.0",
+            0,
+            0
+          ]
+        },
+        "middle": {
+          "scale": [
+            "v.hologramsplus_width",
+            "v.hologramsplus_height - 2.0 * v.hologramsplus_cut",
+            1
+          ]
+        },
+        "upper": {
+          "position": [
+            0,
+            "(v.hologramsplus_height - 1.0) * 0.5",
+            0
+          ],
+          "scale": [
+            "math.max(1.0, v.hologramsplus_width - 2.0)",
+            "v.hologramsplus_cut",
+            1
+          ]
+        },
+        "lower": {
+          "position": [
+            0,
+            "-(v.hologramsplus_height - 1.0) * 0.5",
+            0
+          ],
+          "scale": [
+            "math.max(1.0, v.hologramsplus_width - 2.0)",
+            "v.hologramsplus_cut",
+            1
+          ]
+        }
+      }
+    }
+  }
+}

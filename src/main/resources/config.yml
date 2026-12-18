@@ -1,0 +1,4 @@
+# Watch holograms/*.yml for edits. Set false to use /holo reload manually.
+auto-reload: true
+# Placeholder refresh interval in ticks. 20 ticks is about one second.
+update-ticks: 20

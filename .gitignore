@@ -1,0 +1,12 @@
+.gradle/
+build/
+.idea/
+*.iml
+
+.wolf/
+.codex/
+.claude/
+AGENTS.md
+CLAUDE.md
+*.mcpack
+*.log

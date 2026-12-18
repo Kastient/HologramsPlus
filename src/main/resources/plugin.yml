@@ -1,0 +1,7 @@
+name: HologramsPlus
+version: "1.0.0"
+author: kast
+description: Holograms for Lumi and Nukkit-MOT
+api: ["1.0.0"]
+main: io.github.kastient.hologramsplus.HologramsPlus
+softdepend: [EconomyAPI]

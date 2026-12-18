@@ -1,0 +1,13 @@
+HologramsPlus 1.0.0
+Balance placeholders use EconomyAPI. The currency symbol is included.
+Replace 1 with any rank, starting at 1.
+
+%bal_top_name_1%         Player name at rank 1
+%bal_top_money_1%        Full balance at rank 1, rounded to whole units
+%bal_top_short_1%        Compact balance at rank 1 (K, M, B)
+%player_balance%         Your full balance
+%player_balance_short%   Your compact balance
+%player_bal_rank%        Your position on the leaderboard
+
+Example
+  - '&#D4B4FF#1 %bal_top_name_1% &f%bal_top_short_1%'

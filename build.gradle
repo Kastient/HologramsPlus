@@ -1,0 +1,80 @@
+plugins {
+    id 'java'
+}
+
+group = 'io.github.kastient.hologramsplus'
+version = '1.0.0'
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+}
+
+repositories { mavenCentral() }
+
+def serverApi = 'com.nukkit-mot:nukkit-mot:1.26.70-R1'
+dependencies {
+    compileOnly(serverApi) { transitive = false }
+    testImplementation(serverApi) { transitive = false }
+    compileOnly 'org.yaml:snakeyaml:2.4'
+    testImplementation 'com.google.code.gson:gson:2.13.2'
+    testImplementation 'org.yaml:snakeyaml:2.4'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.compilerArgs.add('-proc:none')
+}
+
+tasks.withType(AbstractArchiveTask).configureEach {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
+
+tasks.named('jar') {
+    archiveBaseName = 'HologramsPlus'
+}
+
+tasks.register('renderTest', JavaExec) {
+    dependsOn jar, testClasses
+    classpath = files(sourceSets.test.output, tasks.jar.archiveFile, configurations.testRuntimeClasspath)
+    mainClass = 'io.github.kastient.hologramsplus.RenderTest'
+    systemProperty 'java.awt.headless', 'true'
+    args layout.buildDirectory.file('preview.png').get().asFile.absolutePath
+}
+tasks.named('test') { dependsOn renderTest; exclude '**/*Test.class' }
+
+
+tasks.register('configTest', JavaExec) {
+    dependsOn jar, testClasses
+    classpath = files(sourceSets.test.output, tasks.jar.archiveFile, configurations.testRuntimeClasspath)
+    mainClass = 'io.github.kastient.hologramsplus.ConfigTest'
+}
+tasks.named('check') { dependsOn configTest }
+
+// Small constant-alpha textures avoid filtering neighbouring opacity levels.
+def panelImages = layout.buildDirectory.dir('panelImages')
+tasks.register('panelTextures') {
+    outputs.dir(panelImages)
+    doLast {
+        def dir = panelImages.get().dir('textures/hologramsplus').asFile
+        dir.mkdirs()
+        for (int n=0; n<=100; n++) {
+            def png = new java.awt.image.BufferedImage(4,4,2)
+            int alpha = Math.round(n*255f/100f)
+            for (String prefix : ['a','c']) {
+                int color = (alpha << 24) | (prefix == 'a' ? 0 : 0xffffff)
+                for (int y=0;y<4;y++) for (int x=0;x<4;x++) png.setRGB(x,y,color)
+                javax.imageio.ImageIO.write(png,'png',new File(dir,prefix+n+'.png'))
+            }
+        }
+    }
+}
+
+tasks.register('panelPack',Zip) {
+    dependsOn panelTextures
+    from 'panels'
+    from panelImages
+    destinationDirectory = layout.buildDirectory.dir('packs')
+    archiveFileName = 'HologramsPlus.mcpack'
+}
+tasks.named('assemble') { dependsOn panelPack }

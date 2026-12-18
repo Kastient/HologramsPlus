@@ -1,0 +1,51 @@
+# Stand where the table should go, run /holo move balance, then set enabled to true.
+# The balance placeholders use EconomyAPI.
+id: 'balance'
+enabled: false
+world: 'world'
+x: 0
+y: 80
+z: 0
+rotation: fixed     # fixed, horizontal or full
+yaw: 90.0
+pitch: 0.0
+scale: 0.75
+view-distance: 32
+line-spacing: 1.35
+shadow: true
+
+background:
+  enabled: true
+  mode: columns     # columns, lines or full
+  color: '#000000'
+  opacity: 100      # Multiplies both opacity values below.
+  corners: square   # square or cut
+
+# Count from 1, including blank lines. Use <no-bg> before a cell to skip just that cell.
+no-background: [1, 2]
+columns: [24, 102, 122]  # Widths in pixels. Separate cells with |.
+table:
+  align: [center, center, left]
+  gap: 2
+  title-scale: 2
+  header: true      # The first line with | is the header.
+  header-opacity: 60
+  body-opacity: 35
+  padding: 0
+
+lines:
+  - '<gradient:#B183FF:#F1DDFF:#B183FF>Top Balances</gradient>'
+  - '&#B6A8CDAll players'
+  - '&#F4F4F4# | &#F4F4F4Player | &#F4F4F4Balance'
+  - '&#FFD572#1 | &#E0C8FF%bal_top_name_1% | &#FFE29C%bal_top_short_1%'
+  - '&#DCE3F2#2 | &#E0C8FF%bal_top_name_2% | &#FFE29C%bal_top_short_2%'
+  - '&#FFAC79#3 | &#E0C8FF%bal_top_name_3% | &#FFE29C%bal_top_short_3%'
+  - '&#B28AEC#4 | &#E0C8FF%bal_top_name_4% | &#FFE29C%bal_top_short_4%'
+  - '&#B28AEC#5 | &#E0C8FF%bal_top_name_5% | &#FFE29C%bal_top_short_5%'
+  - '&#B28AEC#6 | &#E0C8FF%bal_top_name_6% | &#FFE29C%bal_top_short_6%'
+  - '&#B28AEC#7 | &#E0C8FF%bal_top_name_7% | &#FFE29C%bal_top_short_7%'
+  - '&#B28AEC#8 | &#E0C8FF%bal_top_name_8% | &#FFE29C%bal_top_short_8%'
+  - '&#B28AEC#9 | &#E0C8FF%bal_top_name_9% | &#FFE29C%bal_top_short_9%'
+  - '&#B28AEC#10 | &#E0C8FF%bal_top_name_10% | &#FFE29C%bal_top_short_10%'
+  - ''
+  - '&#B28AEC#%player_bal_rank% | &#FFFFFFYou | &#FFE29C%player_balance_short%'
